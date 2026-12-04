@@ -13,3 +13,14 @@ React를 제품에 도입하지 않고 기존 esbuild가 Markdown의 제한된 �
 - 빌드: `npm run build`; 산출 경로 `dist/history/{ko,en,ja}/index.html` 및 `dist/history/index.html`.
 - 시험: `npm test`; 신규 생성기 테스트 및 기존 제품 시험.
 - 운영 배포는 별도 승인 대상. 기존 파일 변환·다운로드 및 보안 경계를 바꾸지 않는다.
+
+## 후속 실측 — 오류와 교정 (2026-12-04)
+- 원본 5개 branch tip이 main ancestry에 모두 포함됨을 확인. 34 commit, 38 parent edge, root 1, merge 5. 각 edge의 REST compare 파일/패치 수신은 38/38, root도 조회했다. 159 parent-edge 파일 변화 및 root 1건은 중복을 포함하는 변화 인스턴스이며 전체 의미·시각 검토 완료로 계산하지 않는다. 역사적 통합 5단계와 근거 14개를 삼언어 원천에 반영했다.
+- 원본/수정 후 Markdown과 생성기 파일을 Git blob SHA까지 동일한 부분 소스 mirror로 재현. 첫 실행에서 `Error: Locale section/evidence/numeric mismatch: en` (exit 1). 영어 날짜와 SHA 순서를 일치시켜 수정했으며 경로 검증은 URL 정규화 전에 점 세그먼트를 거부하도록 보강했다.
+- Node v22.16.0 (원본 요구 >=22.18), npm 10.9.2, 로컬 TypeScript 5.8.3, Chromium 144.0.7559.96. 원본 lockfile 설치 및 전체 checkout은 미완.
+- 실제 `npm run build` (부분 mirror) exit 1: `Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'esbuild' imported from /tmp/p06-mirror/scripts/build.mjs`. `npm view esbuild@0.28.2 version --offline` exit 1, ENOTCACHED: no cached response is available. 신규 `npm test` 당시 2 PASS / 1 FAIL (esbuild 없음); 기존 전체 제품 시험은 아님.
+- 확장된 원천 blob 036ec2e2f7dcccdf0115b2e58679625c565cb046, 생성기 blob 3fd2d7a066c7be19023099a8032bc87e22398492, 시험 blob cef637f30b871e4de00cb5889c730dff8811e8dd. `node --experimental-strip-types --test --test-name-pattern='all locales|deterministic TSX' test/history.test.ts` exit 0, 2/2.
+- 대체 컴파일: 생성기의 buildHistory에 TypeScript 5.8.3 transpileModule(jsx React, jsxFactory h, ES2022, ESNext)을 주입한 로컬 검사 exit 0. TSX 생성, 3개 HTML, MD 변경 KO에만 반영, EN/JA 동일, 위험 텍스트 escape, 누락 언어 및 점 세그먼트 거절, 실패 시 기존 산출 보존. 실제 esbuild와 동일한 빌드라고 주장하지 않음. TSX SHA256 ecfc1506173eef858a02ec52b34ebbf7ed79c7f362006ce4f456602d5cb058c0.
+- `node --experimental-strip-types --test test/diagnostics.test.ts test/downloads.test.ts test/pool.test.ts` exit 0, 9/9 (원본 3개 구현 및 3개 시험 blob 동일). 실폰트·codec 및 전체 앱 회귀 시험은 미실행.
+- 실제 localhost HTTP navigation 실패: `Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR`. 제어 우회 없음. 별도 오프라인 DOM fixture에 원본 CSS와 신규 CSS를 삽입하여 320/390/1280px × 3개 언어 9/9: heading, lang, aria-current, 키보드 focus, overflow 없음, 언어 href, 스크립트 없음. 녹색/흰색 대비 4.981:1. 최초 fixture 호출 timeout 이후 inline CSS fixture로 재시험 성공. 실제 HTTP 링크 이동, 운영 CSP, 화면 읽기 도구, 브라우저 제품 변환·네트워크·실제 폰트 라이선스 검증은 미완.
+- 현재 부분 검증 결과로 Draft PR을 유지한다. 병합·배포 없음. 다음: 허용된 checkout 환경에서 정확한 Node 및 npm ci --ignore-scripts, typecheck, 전체 npm test, npm run build, 실제 HTTP·폰트·네트워크 회귀를 수행하고 원본 이력의 모든 변경을 의미 단위로 검토한다.
