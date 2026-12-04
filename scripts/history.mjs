@@ -27,7 +27,7 @@ export function parseHistory(source) {
     }
     if (locale==='evidence') {
       const link=/^- \[(E[1-9]\d*) ([^\]\r\n]+)\]\((https:\/\/github\.com\/hslcrb\/theswitcher\/(?:blob|tree|commit)\/[a-f0-9]{40}(?:\/[A-Za-z0-9._/-]+)?)\)$/.exec(line)
-      if(!link || evidence.some(e=>e.id===link[1]) || new URL(link[3]).pathname.split('/').some(p=>p==='..')) throw Error('Invalid evidence link')
+      if(!link || evidence.some(e=>e.id===link[1]) || link[3].split('/').some(p=>p==='..'||p==='.')) throw Error('Invalid evidence link')
       evidence.push({id:link[1],label:link[2],href:link[3]}); continue
     }
     if (!pages[locale]) throw Error('Expected locale heading')
