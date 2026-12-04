@@ -30,7 +30,7 @@ The earlier development log records the speed-size trade-off and an encoder that
 Browser-managed downloads and folder saving on supported platforms are distinct, without bypassing browser policies. Earlier documentation describes a preference cookie for download options, not file retention. Rights to use and convert a font depend on its original license. Hosting requests and transmission of user font data are separate questions. [E7] [E8]
 
 ### Verification and next steps
-This document distinguishes source observations and prior records at original snapshot 29170bc1d20758a2b047c3e02deab05dbff3e673 on 2026-12-04. Parent-by-parent history, real-font comparison, live network, accessibility and regression verification are not all complete. Preserve the original documents and update only supported facts. [E9]
+This document distinguishes source observations and prior records on 2026-12-04 at original snapshot 29170bc1d20758a2b047c3e02deab05dbff3e673. Parent-by-parent history, real-font comparison, live network, accessibility and regression verification are not all complete. Preserve the original documents and update only supported facts. [E9]
 
 ## ja
 ### フォント変換を端末内へ
