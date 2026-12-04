@@ -11,11 +11,12 @@ test('all locales share section and evidence/numeric structure',()=>{
   assert.deepEqual(Object.keys(parsed.pages),['ko','en','ja'])
   assert.equal(parsed.pages.ko.length,parsed.pages.en.length)
   assert.equal(parsed.pages.ko.length,parsed.pages.ja.length)
-  assert.equal(parsed.evidence.length,9)
+  assert.equal(parsed.evidence.length,14)
   assert.throws(()=>parseHistory(source.replace('## ja','## en')),/locale/)
   assert.throws(()=>parseHistory(source.replace('[E1] [E2]','[E99] [E2]')),/evidence/)
   assert.throws(()=>parseHistory(source.replace('2–4 workers','2–5 workers')),/numeric mismatch/)
   assert.throws(()=>parseHistory(source.replace('https://github.com/hslcrb/theswitcher/','javascript:')),/Invalid evidence/)
+  assert.throws(()=>parseHistory(source.replace('/docs/DEVLOG.ko.md','/../DEVLOG.ko.md')),/Invalid evidence/)
 })
 test('deterministic TSX; Markdown is string data, not executable JSX',()=>{
   const original=generateHistoryTsx(source)
