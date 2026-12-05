@@ -1,0 +1,11 @@
+.history article{line-height:1.75;overflow-wrap:anywhere}
+.history .top{flex-wrap:wrap}
+.history h2{font-size:20px;line-height:1.4;margin:28px 0 6px}
+.history p{margin:8px 0}
+.history-kicker{font-size:13px;color:#333}
+.history-nav{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid #000;padding-bottom:14px}
+.history-nav a{padding:7px 12px;border:1px solid #000;text-decoration:none;min-height:36px}
+.history-nav a[aria-current=page]{background:var(--green,#14804a);color:#fff;border-color:var(--green,#14804a);font-weight:700}
+.history li{margin-block:7px}
+.history a:focus-visible{outline:2px solid var(--green,#14804a);outline-offset:3px}
+@media(max-width:480px){.history .top h1{font-size:22px}.history h2{font-size:18px}}

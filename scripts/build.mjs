@@ -1,5 +1,6 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises'
-import { build } from 'esbuild'
+import { build, transform } from 'esbuild'
+import { buildHistory } from './history.mjs'
 
 await rm('dist', { recursive: true, force: true })
 await mkdir('dist', { recursive: true })
@@ -14,3 +15,5 @@ await writeFile('dist/_build.json', JSON.stringify({commit:process.env.CF_PAGES_
 await cp('node_modules/woff2-encoder/LICENSE','dist/woff2-encoder.LICENSE.txt')
 await cp('node_modules/brotli-lib/LICENSE','dist/brotli-lib.LICENSE.txt')
 await cp('node_modules/brotli-lib/LICENSE_THIRD_PARTY','dist/brotli-lib.THIRD_PARTY.txt')
+
+await buildHistory({transform})

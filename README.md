@@ -5,6 +5,7 @@ TTF, OTF, WOFF 및 WOFF2를 **파일 업로드 없이 브라우저에서** 변�
 - [정적 웹](https://switcher.rhee.life/)
 - [설계·제약·검증](docs/ARCHITECTURE.ko.md)
 - [개발기와 배포](docs/DEVLOG.ko.md)
+- [삼언어 통합 개발기 원천](docs/history/integrated-history.md) · [생성 기능 개발기](docs/history/DEVLOG.ko.md)
 - [속도 개선의 실측·호환성 검증](docs/PERFORMANCE.ko.md)
 - [진행률·오류 기록](docs/DIAGNOSTICS.ko.md)
 - [다운로드·쿠키](docs/DOWNLOADS.ko.md)
