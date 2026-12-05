@@ -15,6 +15,12 @@ test('all locales share section and evidence/numeric structure',()=>{
   assert.throws(()=>parseHistory(source.replace('## ja','## en')),/locale/)
   assert.throws(()=>parseHistory(source.replace('[E1] [E2]','[E99] [E2]')),/evidence/)
   assert.throws(()=>parseHistory(source.replace('2–4 workers','2–5 workers')),/numeric mismatch/)
+  for (const digit of ['５','٥','𝟝','Ⅴ','⑤']) {
+    assert.throws(()=>parseHistory(source.replace('2–4 workers','2–'+digit+' workers')),/numeric mismatch/)
+    assert.throws(()=>parseHistory(source.replace('2–4 workers','2–4 workers '+digit)),/numeric mismatch/)
+  }
+  const shared=source.replace('2~4개 워커','２~４개 워커').replace('2–4 workers','２–４ workers').replace('2～4 個','２～４ 個')
+  assert.doesNotThrow(()=>parseHistory(shared))
   assert.throws(()=>parseHistory(source.replace('https://github.com/hslcrb/theswitcher/','javascript:')),/Invalid evidence/)
   assert.throws(()=>parseHistory(source.replace('/docs/DEVLOG.ko.md','/../DEVLOG.ko.md')),/Invalid evidence/)
 })
@@ -35,6 +41,8 @@ test('actual TSX compilation and static HTML; hostile text escaped',async()=>{
   try{
     const result=await buildHistory({transform,outdir})
     assert.equal(result.routes.length,3)
+    assert.equal(await readFile(join(outdir,'index.html'),'utf8'),await readFile(join(outdir,'ko','index.html'),'utf8'))
+    assert.ok(!result.tsx.includes('\u2014'))
     for(const locale of ['ko','en','ja']){
       const html=await readFile(join(outdir,locale,'index.html'),'utf8')
       assert.ok(html.includes('<html lang="'+locale+'">'))
