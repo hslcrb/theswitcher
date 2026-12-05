@@ -1,4 +1,4 @@
-# The Switcher — integrated development history
+# The Switcher · integrated development history
 
 ## ko
 ### 폰트 변환을 기기 안으로
