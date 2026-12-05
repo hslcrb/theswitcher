@@ -1,4 +1,4 @@
-# 통합 개발기 정적 생성 기능 개발기 — 2026-12-04
+# 통합 개발기 정적 생성 기능 개발기 · 2026-12-04
 
 원본 기준: 29170bc1d20758a2b047c3e02deab05dbff3e673. 기존 정적 웹과 Web Worker, 기존 개발기 5개는 유지한다.
 
@@ -11,10 +11,11 @@ React를 제품에 도입하지 않고 기존 esbuild가 Markdown의 제한된 �
 ## 열람
 - 단일 원천: [integrated-history.md](integrated-history.md)
 - 빌드: `npm run build`; 산출 경로 `dist/history/{ko,en,ja}/index.html` 및 `dist/history/index.html`.
+- `/history/`는 한국어 고정 기본 경로이며 Accept-Language에 따라 자동 전환하지 않는다. 언어 링크로 전환한다.
 - 시험: `npm test`; 신규 생성기 테스트 및 기존 제품 시험.
 - 운영 배포는 별도 승인 대상. 기존 파일 변환·다운로드 및 보안 경계를 바꾸지 않는다.
 
-## 후속 실측 — 오류와 교정 (2026-12-04)
+## 후속 실측 · 오류와 교정 (2026-12-04)
 - 원본 5개 branch tip이 main ancestry에 모두 포함됨을 확인. 34 commit, 38 parent edge, root 1, merge 5. 각 edge의 REST compare 파일/패치 수신은 38/38, root도 조회했다. 159 parent-edge 파일 변화 및 root 1건은 중복을 포함하는 변화 인스턴스이며 전체 의미·시각 검토 완료로 계산하지 않는다. 역사적 통합 5단계와 근거 14개를 삼언어 원천에 반영했다.
 - 원본/수정 후 Markdown과 생성기 파일을 Git blob SHA까지 동일한 부분 소스 mirror로 재현. 첫 실행에서 `Error: Locale section/evidence/numeric mismatch: en` (exit 1). 영어 날짜와 SHA 순서를 일치시켜 수정했으며 경로 검증은 URL 정규화 전에 점 세그먼트를 거부하도록 보강했다.
 - Node v22.16.0 (원본 요구 >=22.18), npm 10.9.2, 로컬 TypeScript 5.8.3, Chromium 144.0.7559.96. 원본 lockfile 설치 및 전체 checkout은 미완.
