@@ -40,7 +40,7 @@ export function parseHistory(source) {
     const body=section.paragraphs.join(' ')
     const refs=[...body.matchAll(/\[(E\d+)\]/g)].map(m=>m[1])
     if(!section.paragraphs.length || !refs.length || refs.some(id=>!evidence.some(e=>e.id===id))) throw Error('Empty section or unknown evidence')
-    return refs.join(',')+'|'+(body.match(/\d+/g)??[]).join(',')
+    return refs.join(',')+'|'+(body.match(/\p{N}+/gu)??[]).join(',')
   }
   const baseline=pages.ko.map(signature).join(';')
   for(const l of locales) if(pages[l].map(signature).join(';')!==baseline) throw Error('Locale section/evidence/numeric mismatch: '+l)
