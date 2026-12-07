@@ -24,6 +24,8 @@ TTF↔CFF 윤곽의 곡선 자체를 다시 그리지 않습니다. 확장자만
 
 ## 개발
 
+Node.js 22.18 이상과 npm이 필요합니다. 최소 버전은 `package.json`의 `engines.node`를 따릅니다.
+
 ```sh
 npm ci
 npm run typecheck
